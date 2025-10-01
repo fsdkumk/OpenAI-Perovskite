@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OpenAIPerovskite - API & Feedback</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .api-section {
+      padding: 80px 5%;
+      background: #ffffff;
+      max-width: 900px;
+      margin: auto;
+    }
+    .api-section h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #1F2937;
+      text-align: center;
+    }
+    .api-section h4 {
+      margin-top: 30px;
+      color: #374151;
+      font-size: 1.3rem;
+    }
+    .api-section code {
+      background: #F3F4F6;
+      padding: 3px 6px;
+      border-radius: 6px;
+      color: #6366F1;
+      font-family: Consolas, monospace;
+      font-size: 0.95rem;
+    }
+    .api-section pre {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-left: 4px solid #6366F1;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 10px;
+      overflow-x: auto;
+      font-size: 0.9rem;
+      color: #111827;
+      position: relative;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: linear-gradient(135deg, #6366F1, #8B5CF6);
+      border: none;
+      color: white;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .copy-btn:hover {
+      background: #4F46E5;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo-container">
+      <img src="logo.png" alt="OpenAIPerovskite Logo" class="logo" />
+    </div>
+    <nav>
+      <ul id="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="report.html">Dashboard</a></li>
+        <li><a href="trends.html">Trends</a></li>
+        <li><a href="api.html" class="active">API</a></li>
+        <li><a href="signup.html">Signup</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- API Documentation -->
+    <section class="api-section">
+      <h3>📘 API Documentation</h3>
+      <p>
+        The <strong>OpenAIPerovskite API</strong> enables developers and researchers to directly 
+        access perovskite solar cell (PSC) datasets and submit feedback.
+      </p>
+
+      <h4>🔹 Base URL</h4>
+      <code>http://localhost/OpenAIPerovskite/api/</code>
+
+      <h4>🔹 Endpoints</h4>
+      <ul>
+        <li><code>GET /dataset</code> → Returns the full PSC dataset</li>
+        <li><code>GET /dataset?year=2024</code> → Returns dataset filtered by year</li>
+        <li><code>POST /feedback</code> → Submit feedback (Name, Email, Message)</li>
+      </ul>
+
+      <h4>🔹 Example Request (Fetch API)</h4>
+      <pre><code id="code-snippet">
+fetch("http://localhost/OpenAIPerovskite/api/dataset")
+  .then(response => response.json())
+  .then(data => console.log(data));
+      </code>
+        <button class="copy-btn" onclick="copyCode()">Copy</button>
+      </pre>
+    </section>
+
+    <!-- Feedback Form -->
+    <section class="contact-section">
+      <h3>💬 Feedback</h3>
+      <p>We value your input! Please leave your feedback below:</p>
+
+      <form class="contact-form" action="feedback_api.php" method="POST">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn btn-primary">Send Feedback</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 OpenAIPerovskite. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Copy code function
+    function copyCode() {
+      const code = document.getElementById("code-snippet").innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        alert("✅ Code copied to clipboard!");
+      });
+    }
+
+    // Auto highlight current nav
+    document.addEventListener("DOMContentLoaded", () => {
+      const currentPage = window.location.pathname.split("/").pop();
+      document.querySelectorAll("nav ul li a").forEach(link => {
+        if (link.getAttribute("href") === currentPage) {
+          link.classList.add("active");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

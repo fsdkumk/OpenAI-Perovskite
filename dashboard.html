@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - OpenAIPerovskite</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <div class="logo-container">
+      <img src="logo.png" alt="OpenAIPerovskite Logo" class="logo" />
+    </div>
+    <nav>
+      <ul id="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="dataset.html">Dataset</a></li>
+        <li><a href="trends.html">Trends</a></li>
+        <li><a href="api.html">API</a></li>
+        <li><a href="signup.html">Signup</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="dashboard-main">
+    <section class="dashboard-hero">
+      <h1>Welcome to Your Research Dashboard</h1>
+      <p>Monitor live insights and trends on Perovskite materials.</p>
+    </section>
+
+    <section class="dashboard-content">
+      <div class="card">
+        <h2>Total Materials</h2>
+        <p>245</p>
+      </div>
+      <div class="card">
+        <h2>Published Papers</h2>
+        <p>1032</p>
+      </div>
+      <div class="card">
+        <h2>Active Researchers</h2>
+        <p>387</p>
+      </div>
+    </section>
+
+    <section class="dashboard-charts">
+      <div class="chart-container">
+        <h3>Material Publications Over Time</h3>
+        <canvas id="publicationsChart" width="400" height="150"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 OpenAIPerovskite. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-github"></i></a>
+      <a href="#"><i class="fab fa-linkedin"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    const ctx = document.getElementById('publicationsChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['2019', '2020', '2021', '2022', '2023', '2024'],
+        datasets: [{
+          label: 'Publications',
+          data: [180, 220, 300, 400, 510, 610],
+          backgroundColor: 'rgba(99, 102, 241, 0.2)',
+          borderColor: 'rgba(99, 102, 241, 1)',
+          borderWidth: 2,
+          tension: 0.3,
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
